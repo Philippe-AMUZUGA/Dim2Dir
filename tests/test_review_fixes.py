@@ -233,7 +233,7 @@ def test_visualize_restores_files_when_replacement_is_refused(tmp_path, monkeypa
     assert ".dim2dir-" not in str(info.value)
     monkeypatch.undo()
     assert snapshot(out) == before
-    assert [p.name for p in out.iterdir()] == sorted(before)
+    assert sorted(p.name for p in out.iterdir()) == sorted(before)
 
 
 def test_cli_replaces_nothing_when_png_destination_is_a_folder(simple_plan, tmp_path):
